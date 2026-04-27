@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green's Hardware & Paint</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f3d2e, #1f5c45);
+  color: white;
+}
+
+/* NAV */
+header {
+  position: fixed;
+  width: 100%;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.05);
+}
+
+nav a {
+  margin-left: 20px;
+  color: white;
+  text-decoration: none;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 48px;
+  background: linear-gradient(to right, #a8ff78, #78ffd6);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* SECTIONS */
+.section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+/* STATUS */
+.status {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Green’s Hardware</h2>
+  <nav>
+    <a href="#tools">Tools</a>
+    <a href="#paint">Paint</a>
+    <a href="#electrical">Electrical</a>
+    <a href="#outdoor">Outdoor</a>
+    <a href="#home">Home</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Green’s Hardware & Paint</h1>
+  <p>Your neighborhood hardware store — modernized.</p>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="section">
+  <h2>🔧 Tools & Hardware</h2>
+  <div class="grid">
+    <div class="card">Screwdrivers</div>
+    <div class="card">Hammers</div>
+    <div class="card">Pliers & Cutters</div>
+    <div class="card">Hand Saws</div>
+    <div class="card">Measuring Tools</div>
+    <div class="card">Ladders (Step & Extension)</div>
+  </div>
+</section>
+
+<!-- PAINT -->
+<section id="paint" class="section">
+  <h2>🎨 Paint & Finishing</h2>
+  <div class="grid">
+    <div class="card">Interior Paint</div>
+    <div class="card">Exterior Paint</div>
+    <div class="card">Custom Color Mixing</div>
+    <div class="card">Wood Stains</div>
+    <div class="card">Brushes & Rollers</div>
+    <div class="card">Finishing Supplies</div>
+  </div>
+</section>
+
+<!-- ELECTRICAL -->
+<section id="electrical" class="section">
+  <h2>⚡ Electrical</h2>
+  <div class="grid">
+    <div class="card">Wiring & Cables</div>
+    <div class="card">Switches & Dimmers</div>
+    <div class="card">Extension Cords</div>
+    <div class="card">Work Lights</div>
+    <div class="card">Light Bulbs</div>
+    <div class="card">Electrical Tools</div>
+  </div>
+</section>
+
+<!-- OUTDOOR -->
+<section id="outdoor" class="section">
+  <h2>🌲 Outdoor Equipment</h2>
+  <div class="grid">
+    <div class="card">Chainsaws</div>
+    <div class="card">Leaf Blowers</div>
+    <div class="card">Weed Trimmers</div>
+    <div class="card">Hedge Trimmers</div>
+    <div class="card">Sprayers</div>
+    <div class="card">Snow Equipment</div>
+  </div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="section">
+  <h2>🏠 Home & Housewares</h2>
+  <div class="grid">
+    <div class="card">Cookware</div>
+    <div class="card">Kitchen Tools</div>
+    <div class="card">Storage Bins</div>
+    <div class="card">Cleaning Supplies</div>
+    <div class="card">Small Appliances</div>
+    <div class="card">Home Essentials</div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section">
+  <h2>📍 Visit Us</h2>
+  <p>308 Washington St, Wellesley, MA</p>
+  <div class="status" id="status"></div>
+</section>
+
+<footer>
+  © 2026 Green’s Hardware & Paint
+</footer>
+
+<script>
+function updateStatus() {
+  const now = new Date();
+  const hour = now.getHours();
+  const status = document.getElementById("status");
+
+  if (hour >= 8 && hour < 18) {
+    status.innerHTML = "🟢 Open Now — Closes at 6 PM";
+    status.style.color = "#a8ff78";
+  } else {
+    status.innerHTML = "🔴 Closed — Opens at 8 AM";
+    status.style.color = "#ff7a7a";
+  }
+}
+updateStatus();
+</script>
+
+</body>
+</html>
